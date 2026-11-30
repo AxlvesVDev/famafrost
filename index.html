@@ -40,11 +40,26 @@ header{background:var(--blue);color:var(--white)}
 .logo small{display:block;font:700 9px/1.2 var(--body);letter-spacing:1.5px;text-shadow:none;margin-top:5px;text-transform:uppercase}
 .top .btn{padding:12px 18px;font-size:15px;box-shadow:0 3px 0 var(--navy)}
 
+/* --- CORREÇÃO DO HERO E CARROSEL --- */
 .hero{padding:34px 0 64px}
-.hero h1{font:400 clamp(40px,9vw,84px)/.98 var(--display);color:var(--yellow);margin:0 0 20px;text-shadow:4px 4px 0 rgba(255,255,255,.25);max-width:12ch}
-.hero p{font-size:clamp(18px,2.4vw,22px);max-width:34em;margin:0 0 28px}
-.hero .note{font-size:15px;margin:18px 0 0;opacity:.9}
+.hero-grid{display:grid;gap:36px;align-items:center}
+@media (min-width:860px){
+  .hero-grid{grid-template-columns:1.1fr 0.9fr} /* Alinha o texto e as fotos lado a lado */
+}
+.hero-grid h1{font-size:clamp(36px,7vw,62px); font-family: var(--display); margin: 0 0 16px; color: var(--yellow); line-height: 1.05; text-shadow:3px 3px 0 var(--navy);}
+.hero-grid p{margin: 0 0 24px; font-size: 19px;}
+.hero-grid .note{margin-top: 14px; font-size: 14px; opacity: 0.8;}
 
+.carousel{position:relative;min-width:0; width: 100%;}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:4px solid var(--yellow);border-radius:28px;box-shadow:8px 8px 0 var(--navy)}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;background:linear-gradient(135deg,#1a24ff,#070b5c)}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.dots button{width:14px;height:14px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .2s}
+.dots button[aria-current="true"]{width:30px;background:var(--yellow)}
+
+/* --- RESTANTE DO SITE --- */
 section{padding:60px 0}
 h2{font:400 clamp(28px,5vw,42px)/1.05 var(--display);margin:0 0 28px;color:var(--blue)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--yellow)}}
@@ -92,14 +107,34 @@ footer a{text-decoration:underline}
       <a class="logo" href="#">FAMA<br>FROST<small>Refrigeração e climatização</small></a>
       <a class="btn wa" href="#" data-msg="Olá! Vim pelo site e gostaria de um orçamento.">Orçamento</a>
     </div>
-    <div class="hero">
-      <h1>Ar-condicionado instalado e funcionando.</h1>
-      <p>Instalação e manutenção de ar-condicionado residencial e industrial no ABC e em São Paulo. Chame no WhatsApp e receba seu orçamento.</p>
-      <a class="btn wa" href="#" data-msg="Olá! Vim pelo site e gostaria de um orçamento de ar-condicionado.">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .6l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.800.9c.3.100.5.200.5.300.1.100.1.700-.1 1.300Z"/></svg>
-        Pedir orçamento no WhatsApp
-      </a>
-      <p class="note">Atendimento rápido, sem compromisso.</p>
+    
+    <!-- CONTEÚDO E CARROSEL DENTRO DO GRID PARA ALINHAMENTO CORRETO -->
+    <div class="hero hero-grid">
+      <div class="hero-content">
+        <h1>Ar-condicionado instalado e funcionando.</h1>
+        <p>Instalação e manutenção de ar-condicionado residencial e industrial no ABC e em São Paulo. Chame no WhatsApp e receba seu orçamento.</p>
+        <a class="btn wa" href="#" data-msg="Olá! Vim pelo site e gostaria de um orçamento de ar-condicionado.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .6l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.800.9c.3.100.5.200.5.300.1.100.1.700-.1 1.300Z"/></svg>
+          Pedir orçamento no WhatsApp
+        </a>
+        <p class="note">Atendimento rápido, sem compromisso.</p>
+      </div>
+      
+      <!-- O Carrossel agora é o segundo item do grid no Desktop -->
+      <div class="carousel" aria-label="Fotos de serviços">
+        <div class="slides">
+          <div class="slide"><img src="assets/image01.jpg" alt="Instalação de ar-condicionado" width="800" height="600" onerror="this.remove()"></div>
+          <div class="slide"><img src="assets/image02.jpg" alt="Técnico fazendo manutenção" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+          <div class="slide"><img src="assets/image03.jpg" alt="Ar-condicionado instalado" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+          <div class="slide"><img src="assets/image04.jpg" alt="Serviço realizado pela Famafrost" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+        </div>
+        <div class="dots">
+          <button aria-label="Foto 1" aria-current="true"></button>
+          <button aria-label="Foto 2"></button>
+          <button aria-label="Foto 3"></button>
+          <button aria-label="Foto 4"></button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -171,7 +206,6 @@ footer a{text-decoration:underline}
 <a class="btn fab wa" href="#" data-msg="Olá! Vim pelo site e gostaria de um orçamento.">Falar no WhatsApp</a>
 
 <script>
-// TROQUE PELO NÚMERO DO CLIENTE (código do país + DDD + número, só dígitos)
 var WHATSAPP_NUMBER = "5511932360145";
 
 (function(){
@@ -190,13 +224,28 @@ var WHATSAPP_NUMBER = "5511932360145";
     a.target = "_blank";
     a.rel = "noopener";
     a.addEventListener("click", function(){
-      // Conversão: ligue estes eventos no Google Ads / Meta Pixel / GTM
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({event:"whatsapp_click", utm:utm});
       if (typeof gtag === "function") gtag("event","whatsapp_click",{});
       if (typeof fbq === "function") fbq("track","Contact");
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var s=document.querySelector('.slides'); if(!s) return;
+  var dots=document.querySelectorAll('.dots button'), n=s.children.length, i=0, t;
+  function go(k){ i=(k+n)%n; s.scrollTo({left:s.clientWidth*i,behavior:'smooth'}); }
+  s.addEventListener('scroll',function(){
+    i=Math.round(s.scrollLeft/s.clientWidth);
+    dots.forEach(function(d,j){ d.setAttribute('aria-current', j===i); });
+  });
+  dots.forEach(function(d,j){ d.addEventListener('click',function(){ stop(); go(j); }); });
+  function start(){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return; stop(); t=setInterval(function(){ go(i+1); },2500); }
+  function stop(){ clearInterval(t); }
+  s.addEventListener('pointerdown',stop); s.addEventListener('mouseenter',stop); s.addEventListener('mouseleave',start);
+  start();
 })();
 </script>
 </body>
