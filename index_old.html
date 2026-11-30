@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Famafrost | Instalação e manutenção de ar-condicionado no ABC e São Paulo</title>
+<meta name="description" content="Instalação e manutenção de ar-condicionado residencial e industrial em Santo André, São Bernardo, São Caetano e São Paulo. Peça seu orçamento pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0b14e0; --navy:#070b5c; --yellow:#ffe600; --white:#fff;
+  --bg:#fff; --text:#0d1033; --muted:#4a4f7a; --card:#f1f2ff; --line:#d9dbf5;
+  --display:"Bowlby One","Arial Black",Impact,sans-serif;
+  --body:"Rubik",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#070b3a;--text:#f2f3ff;--muted:#b4b8e6;--card:#0d1470;--line:#1c26a8}
+}
+:root[data-theme="dark"]{--bg:#070b3a;--text:#f2f3ff;--muted:#b4b8e6;--card:#0d1470;--line:#1c26a8}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--body)}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--navy);font:700 18px/1 var(--body);padding:18px 26px;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 var(--navy);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--navy)}
+.btn svg{width:22px;height:22px;flex:none}
+
+header{background:var(--blue);color:var(--white)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font:400 24px/.95 var(--display);color:var(--yellow);text-shadow:3px 3px 0 rgba(255,255,255,.28);text-decoration:none;letter-spacing:.5px}
+.logo small{display:block;font:700 9px/1.2 var(--body);letter-spacing:1.5px;text-shadow:none;margin-top:5px;text-transform:uppercase}
+.top .btn{padding:12px 18px;font-size:15px;box-shadow:0 3px 0 var(--navy)}
+
+/* --- CORREÇÃO DO HERO E CARROSEL --- */
+.hero{padding:34px 0 64px}
+.hero-grid{display:grid;gap:36px;align-items:center}
+@media (min-width:860px){
+  .hero-grid{grid-template-columns:1.1fr 0.9fr} /* Alinha o texto e as fotos lado a lado */
+}
+.hero-grid h1{font-size:clamp(36px,7vw,62px); font-family: var(--display); margin: 0 0 16px; color: var(--yellow); line-height: 1.05; text-shadow:3px 3px 0 var(--navy);}
+.hero-grid p{margin: 0 0 24px; font-size: 19px;}
+.hero-grid .note{margin-top: 14px; font-size: 14px; opacity: 0.8;}
+
+.carousel{position:relative;min-width:0; width: 100%;}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:4px solid var(--yellow);border-radius:28px;box-shadow:8px 8px 0 var(--navy)}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;background:linear-gradient(135deg,#1a24ff,#070b5c)}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.dots button{width:14px;height:14px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .2s}
+.dots button[aria-current="true"]{width:30px;background:var(--yellow)}
+
+/* --- RESTANTE DO SITE --- */
+section{padding:60px 0}
+h2{font:400 clamp(28px,5vw,42px)/1.05 var(--display);margin:0 0 28px;color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--yellow)}}
+:root[data-theme="dark"] h2{color:var(--yellow)}
+
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin:0 0 8px;font:700 20px/1.2 var(--body)}
+.card p{margin:0;color:var(--muted)}
+.card.feat{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.card.feat p{color:#dfe1ff}
+
+.area{background:var(--navy);color:var(--white)}
+.area h2{color:var(--yellow)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.chips li{background:var(--yellow);color:var(--navy);font-weight:700;padding:10px 18px;border-radius:999px}
+
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;background:var(--card);border-radius:18px;padding:24px;border:2px solid var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:var(--yellow);font:400 20px var(--display);margin-bottom:12px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{color:var(--muted)}
+
+details{border-bottom:2px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+details p{margin:10px 0 0;color:var(--muted)}
+
+.final{background:var(--blue);color:var(--white);text-align:center}
+.final h2{color:var(--yellow)}
+.final p{max-width:30em;margin:0 auto 26px;font-size:19px}
+
+footer{padding:28px 0 110px;color:var(--muted);font-size:14px;text-align:center}
+footer a{text-decoration:underline}
+
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 5px 0 var(--navy),0 8px 24px rgba(0,0,0,.3)}
+@media (min-width:760px){.fab{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#">FAMA<br>FROST<small>Refrigeração e climatização</small></a>
+      <a class="btn wa" href="#" data-msg="Olá! Vim pelo site e gostaria de um orçamento.">Orçamento</a>
+    </div>
+    
+    <!-- CONTEÚDO E CARROSEL DENTRO DO GRID PARA ALINHAMENTO CORRETO -->
+     <div class="hero hero-grid">
+     <div class="hero-content">
+  <h1><span style="color: #ffffff;">Fama</span> em deixar o seu ambiente gelado <span style="text-shadow: none; display: inline-block;">🧊</span></h1>
+  <p>Instalação e manutenção de ar-condicionado residencial e industrial no ABC e em São Paulo. Chame no WhatsApp e receba seu orçamento.</p>
+  <a class="btn wa" href="#" data-msg="Olá! Vim pelo site e gostaria de um orçamento de ar-condicionado.">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .6l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.800.9c.3.100.5.200.5.300.1.100.1.700-.1 1.300Z"/></svg>
+    Pedir orçamento no WhatsApp
+  </a>
+  <p class="note">Atendimento rápido, sem compromisso.</p>
+</div>
+      
+      <!-- O Carrossel agora é o segundo item do grid no Desktop -->
+      <div class="carousel" aria-label="Fotos de serviços">
+        <div class="slides">
+          <div class="slide"><img src="assets/image01.jpg" alt="Instalação de ar-condicionado" width="800" height="600" onerror="this.remove()"></div>
+          <div class="slide"><img src="assets/image02.png" alt="Técnico fazendo manutenção" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+          <div class="slide"><img src="assets/image03.jpg" alt="Ar-condicionado instalado" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+          <div class="slide"><img src="assets/image04.jpg" alt="Serviço realizado pela Famafrost" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+        </div>
+        <div class="dots">
+          <button aria-label="Foto 1" aria-current="true"></button>
+          <button aria-label="Foto 2"></button>
+          <button aria-label="Foto 3"></button>
+          <button aria-label="Foto 4"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="servicos">
+  <div class="wrap">
+    <h2>O que a Famafrost faz</h2>
+    <div class="grid">
+      <div class="card feat"><h3>Instalação</h3><p>Instalação de ar-condicionado split e outros modelos, com acabamento limpo e teste completo no final.</p></div>
+      <div class="card feat"><h3>Manutenção</h3><p>Manutenção preventiva e corretiva para o equipamento render melhor, gastar menos e durar mais.</p></div>
+      <div class="card"><h3>Residencial</h3><p>Casas e apartamentos: quartos, salas e escritórios em casa.</p></div>
+      <div class="card"><h3>Industrial</h3><p>Empresas, comércios e ambientes de maior porte. Fale com a gente para avaliar o seu caso.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="area" id="regiao">
+  <div class="wrap">
+    <h2>Onde atendemos</h2>
+    <ul class="chips">
+      <li>Santo André</li>
+      <li>São Bernardo do Campo</li>
+      <li>São Caetano do Sul</li>
+      <li>São Paulo</li>
+    </ul>
+    <p>Mora em outra cidade da região? Chame no WhatsApp e confirme a disponibilidade.</p>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <ol class="steps">
+      <li><b>Você chama no WhatsApp</b><span>Conte o que precisa: instalar ou fazer manutenção.</span></li>
+      <li><b>Recebe o orçamento</b><span>Informamos valores e prazo antes de qualquer serviço.</span></li>
+      <li><b>Agendamos o serviço</b><span>Um técnico vai até você no dia combinado.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Dúvidas frequentes</h2>
+    <details><summary>Vocês atendem na minha região?</summary><p>Atendemos Santo André, São Bernardo do Campo, São Caetano do Sul e São Paulo. Se estiver em outro local, pergunte no WhatsApp.</p></details>
+    <details><summary>Como peço um orçamento?</summary><p>Clique em qualquer botão de WhatsApp desta página e descreva o serviço. Respondemos o mais rápido possível.</p></details>
+    <details><summary>Instalam e fazem manutenção de qualquer marca?</summary><p>Trabalhamos com ar-condicionado residencial e industrial. Informe a marca e o modelo no WhatsApp para confirmarmos.</p></details>
+    <details><summary>Fazem manutenção em ar-condicionado que já tenho?</summary><p>Sim. Manutenção preventiva e corretiva, para equipamentos instalados por nós ou por outras empresas.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Precisa de ar-condicionado?</h2>
+    <p>Chame a Famafrost e resolva a instalação ou a manutenção sem dor de cabeça.</p>
+    <a class="btn wa" href="#" data-msg="Olá! Vim pelo site e gostaria de um orçamento.">Falar no WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Famafrost Refrigeração e Climatização · Santo André, ABC e São Paulo<br>
+    <a href="#privacidade">Política de privacidade</a>
+    <p id="privacidade" style="max-width:36em;margin:14px auto 0">Esta página não coleta dados em formulários. Ao clicar no botão, você é levado ao WhatsApp, e a conversa passa a seguir as regras do WhatsApp. Podemos usar cookies de medição (Google e Meta) para avaliar nossos anúncios.</p>
+  </div>
+</footer>
+
+<a class="btn fab wa" href="#" data-msg="Olá! Vim pelo site e gostaria de um orçamento.">Falar no WhatsApp</a>
+
+<script>
+var WHATSAPP_NUMBER = "5511932360145";
+
+(function(){
+  var utm = {};
+  try {
+    var p = new URLSearchParams(location.search);
+    ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","fbclid"].forEach(function(k){ if(p.get(k)) utm[k]=p.get(k); });
+  } catch(e){}
+  function link(msg){
+    var tag = utm.utm_campaign ? " (campanha: "+utm.utm_campaign+")" : "";
+    return "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg+tag);
+  }
+  document.querySelectorAll("a.wa").forEach(function(a){
+    var msg = a.getAttribute("data-msg") || "Olá! Gostaria de um orçamento.";
+    a.href = link(msg);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.addEventListener("click", function(){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({event:"whatsapp_click", utm:utm});
+      if (typeof gtag === "function") gtag("event","whatsapp_click",{});
+      if (typeof fbq === "function") fbq("track","Contact");
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var s=document.querySelector('.slides'); if(!s) return;
+  var dots=document.querySelectorAll('.dots button'), n=s.children.length, i=0, t;
+  function go(k){ i=(k+n)%n; s.scrollTo({left:s.clientWidth*i,behavior:'smooth'}); }
+  s.addEventListener('scroll',function(){
+    i=Math.round(s.scrollLeft/s.clientWidth);
+    dots.forEach(function(d,j){ d.setAttribute('aria-current', j===i); });
+  });
+  dots.forEach(function(d,j){ d.addEventListener('click',function(){ stop(); go(j); }); });
+  function start(){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return; stop(); t=setInterval(function(){ go(i+1); },2500); }
+  function stop(){ clearInterval(t); }
+  s.addEventListener('pointerdown',stop); s.addEventListener('mouseenter',stop); s.addEventListener('mouseleave',start);
+  start();
+})();
+</script>
+</body>
+</html>
