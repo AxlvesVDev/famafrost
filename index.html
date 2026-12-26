@@ -112,8 +112,11 @@ details p{margin:10px 0 0;color:var(--muted)}
 footer{padding:28px 0 110px;color:var(--muted);font-size:14px;text-align:center}
 footer a{text-decoration:underline}
 
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 5px 0 var(--navy),0 8px 24px rgba(0,0,0,.3)}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:block;width:76px;height:76px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:float 3s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.fab img{width:100%;height:100%;object-fit:contain;display:block}
+@keyframes float{50%{transform:translateY(-6px)}}
 @media (min-width:760px){.fab{display:none}}
+.fab{animation:none}
 
 /* --- ANIMAÇÕES --- */
 .hero-content>*,.carousel{animation:rise .8s ease backwards}
@@ -234,7 +237,9 @@ footer a{text-decoration:underline}
   <div class="wrap">
     <h2>Precisa de ar-condicionado?</h2>
     <p>Chame a Famafrost e resolva a instalação ou a manutenção sem dor de cabeça.</p>
-    <a class="btn wa" href="#" data-msg="Olá! Vim pelo site e gostaria de um orçamento.">Falar no WhatsApp</a>
+    <a class="fab wa" href="#" data-msg="Olá! Vim pelo site e gostaria de um orçamento." aria-label="Falar no WhatsApp">
+  <img src="assets/zapgelo.png" alt="" width="76" height="76">
+</a>
   </div>
 </section>
 </main>
