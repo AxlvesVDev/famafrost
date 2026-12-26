@@ -65,6 +65,14 @@ header{background:var(--blue);color:var(--white)}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;background:linear-gradient(135deg,#1a24ff,#070b5c)}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
+.stage{position:relative}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--yellow);color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 var(--navy)}
+.arrow:hover{background:#fff}
+.arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.arrow.prev{left:10px}
+.arrow.next{right:10px}
+@media (max-width:600px){.arrow{width:38px;height:38px}}
+
 .dots{display:flex;justify-content:center;gap:10px;margin-top:20px}
 .dots button{width:14px;height:14px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .2s}
 .dots button[aria-current="true"]{width:30px;background:var(--yellow)}
@@ -149,23 +157,31 @@ footer a{text-decoration:underline}
         <p class="note">Atendimento rápido, sem compromisso.</p>
       </div>
 
-      <div class="carousel" aria-label="Fotos de serviços">
-        <div class="slides">
-          <div class="slide"><img src="assets/image01.jpg" alt="Instalação de ar-condicionado" width="800" height="600" onerror="this.remove()"></div>
-          <div class="slide"><img src="assets/image02.png" alt="Técnico fazendo manutenção" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
-          <div class="slide"><img src="assets/image03.jpg" alt="Ar-condicionado instalado" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
-          <div class="slide"><img src="assets/image04.jpg" alt="Serviço realizado pela Famafrost" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+          <div class="carousel" aria-label="Fotos de serviços">
+        <div class="stage">
+          <div class="slides">
+            <div class="slide"><img src="assets/image01.jpg" alt="Instalação de ar-condicionado" width="800" height="600" onerror="this.remove()"></div>
+            <div class="slide"><img src="assets/image02.JPG" alt="Técnico fazendo manutenção" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+            <div class="slide"><img src="assets/image03.jpg" alt="Ar-condicionado instalado" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+            <div class="slide"><img src="assets/image04.jpg" alt="Serviço realizado pela Famafrost" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+            <div class="slide"><img src="assets/image05.HEIC" alt="Serviço realizado pela Famafrost" width="800" height="600" loading="lazy" onerror="this.remove()"></div>
+          </div>
+          <button class="arrow prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="arrow next" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
+
         <div class="dots">
           <button aria-label="Foto 1" aria-current="true"></button>
           <button aria-label="Foto 2"></button>
           <button aria-label="Foto 3"></button>
           <button aria-label="Foto 4"></button>
+          <button aria-label="Foto 5"></button>
         </div>
       </div>
     </div>
   </div>
 </header>
+
 
 <main>
 <section id="servicos">
@@ -273,6 +289,12 @@ var WHATSAPP_NUMBER = "5511932360145";
   function start(){ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return; stop(); t=setInterval(function(){ go(i+1); },2500); }
   function stop(){ clearInterval(t); }
   s.addEventListener('pointerdown',stop); s.addEventListener('mouseenter',stop); s.addEventListener('mouseleave',start);
+
+  var prev=document.querySelector('.arrow.prev'), next=document.querySelector('.arrow.next');
+  prev.addEventListener('click',function(){ stop(); go(i-1); });
+  next.addEventListener('click',function(){ stop(); go(i+1); });
+  [prev,next].forEach(function(b){ b.addEventListener('mouseenter',stop); b.addEventListener('mouseleave',start); });
+
   start();
 })();
 </script>
